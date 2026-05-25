@@ -1,0 +1,17 @@
+<div class="card mini-course-card">
+    <div class="card-body">
+        <h5 class="card-title mb-3">Cours similaires</h5>
+        <div class="list-group list-group-flush">
+    {% for slug, course in courses %}
+            <a href="{{ url('app_catalog_view', { slug: slug }) }}" class="list-group-item list-group-item-action flex-column align-items-start px-0">
+                <div class="d-flex w-100 justify-content-between">
+                    <h6 class="mb-1">{{ course.name | upper }}</h6>
+                </div>
+                <p class="mb-1 text-body-secondary">
+                    {{ course.synopsis }}
+                </p>
+            </a>
+        {% endfor %}
+        </div>
+    </div>
+</div>

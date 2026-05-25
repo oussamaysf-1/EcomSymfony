@@ -1,0 +1,45 @@
+{% extends 'layout.html.twig' %}
+{% block content %}
+    <div class="hero-panel rounded-4 p-4 p-lg-5 mb-4 mt-2">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+                <span class="badge text-bg-light text-primary mb-3">Plateforme e-learning</span>
+                <h1 class="display-5 fw-bold mb-3">Une experience plus premium, en bleu nuit</h1>
+                <p class="fs-5 mb-4">
+                    Decouvrez des cours visuels et professionnels pour developper vos competences en programmation, analyse financiere et photographie.
+                </p>
+                <div class="d-flex gap-3 flex-wrap">
+                    {% if app.user is null %}
+                        <a href="{{ path('app_register') }}" class="btn btn-light btn-lg text-primary fw-semibold">S'inscrire (Nouveau compte)</a>
+                        <a href="{{ path('app_security') }}" class="btn btn-outline-light btn-lg">Se connecter</a>
+                    {% else %}
+                        <a href="{{ path('app_catalog_all') }}" class="btn btn-light btn-lg text-primary fw-semibold">Explorer le catalogue</a>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <img class="course-detail-image" src="{{ asset('images/course-programmation.svg') }}" alt="Illustration moderne de cours en ligne"/>
+            </div>
+        </div>
+    </div>
+    <div class="row g-4">
+        {% for slug, course in courses|slice(0, 4) %}
+            <div class="col-12 col-md-6 col-xl-4">
+                <div class="card course-card">
+                    <img class="course-image" src="{{ asset(course.image) }}" alt="{{ course.name }}"/>
+                    <div class="card-body">
+                        <h5 class="card-title">{{ course.name }}</h5>
+                        <p class="card-text course-meta mb-2">{{ course.category.name }} - {{ course.author.name }}</p>
+                        <p class="card-text">{{ course.synopsis }}</p>
+                        <a href="{{ path('app_catalog_view', { slug: slug }) }}" class="btn btn-outline-primary">Voir le cours</a>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+    <div class="row justify-content-center mt-4">
+        <div class="col-auto">
+            <a href="{{ path('app_catalog_all') }}" class="btn btn-primary">Voir tous les cours</a>
+        </div>
+    </div>
+{% endblock content %}

@@ -1,0 +1,134 @@
+{% extends 'base.html.twig' %}
+{% block body %}
+    <nav class="navbar navbar-expand-lg site-navbar" data-bs-theme="dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="{{ path('app_page') }}">
+                <img src="{{ asset('images/logo-ehei.svg') }}" alt="EHEI Digital Learning"/>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarColor01" aria-controls="navbarColor01" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarColor01">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="{{ path('app_page') }}">Accueil
+                            <span class="visually-hidden">(current)</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ path('app_catalog_all') }}">Catalogue des cours</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ path('app_product') }}">Produit démo</a>
+                    </li>
+                    {% if app.user is null %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ path('app_security') }}">Se connecter</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ path('app_register') }}">S'inscrire</a>
+                        </li>
+                    {% else %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ path('app_catalog_wishlist') }}">Ma Wishlist</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ path('app_logout') }}">Déconnexion</a>
+                        </li>
+                    {% endif %}
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false">Profile</a>
+                        <div class="dropdown-menu">
+                            {% if app.user is not null %}
+                                <span class="dropdown-item-text">{{ app.user.userIdentifier }}</span>
+                                <div class="dropdown-divider"></div>
+                                <a class="dropdown-item" href="{{ path('app_catalog_wishlist') }}">Ma Wishlist</a>
+                                <a class="dropdown-item" href="{{ path('app_logout') }}">Se deconnecter</a>
+                            {% else %}
+                                <a class="dropdown-item" href="{{ url('app_security') }}">Se connecter</a>
+                                <a class="dropdown-item" href="{{ path('app_register') }}">S'inscrire</a>
+                            {% endif %}
+                        </div>
+                    </li>
+                </ul>
+                <form class="d-flex">
+                    <input class="form-control me-sm-2" type="search" placeholder="Rechercher un cours">
+                    <button class="btn btn-light my-2 my-sm-0" type="submit">Rechercher</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+    <div class="container site-shell">
+        {% for label, messages in app.flashes %}
+            {% for message in messages %}
+                <div class="alert alert-{{ label }} mt-3">{{ message }}</div>
+            {% endfor %}
+        {% endfor %}
+        {% block content %}{% endblock content %}
+    </div>
+    <div class="container footer-shell">
+        <footer class="footer-card px-4 px-lg-5 pt-5">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <img src="{{ asset('images/logo-ehei.svg') }}" alt="EHEI Digital Learning" class="footer-logo mb-3"/>
+                    <p class="text-body-secondary mb-0">
+                        Une plateforme de formation moderne pour apprendre la programmation, l'analyse et la creation visuelle.
+                    </p>
+                </div>
+                 <div class="col-6 col-md-2 mb-3"><h5>Navigation</h5>
+                    <ul class="nav flex-column">
+                        <li class="nav-item mb-2"><a href="{{ path('app_page') }}" class="nav-link p-0 footer-link">Accueil</a></li>
+                        <li class="nav-item mb-2"><a href="{{ path('app_catalog_all') }}" class="nav-link p-0 footer-link">Catalogue</a></li>
+                        <li class="nav-item mb-2"><a href="{{ path('app_product') }}" class="nav-link p-0 footer-link">Produit demo</a></li>
+                        {% if app.user is null %}
+                            <li class="nav-item mb-2"><a href="{{ path('app_security') }}" class="nav-link p-0 footer-link">Connexion</a></li>
+                            <li class="nav-item mb-2"><a href="{{ path('app_register') }}" class="nav-link p-0 footer-link">Inscription</a></li>
+                        {% else %}
+                            <li class="nav-item mb-2"><a href="{{ path('app_catalog_wishlist') }}" class="nav-link p-0 footer-link">Wishlist</a></li>
+                            <li class="nav-item mb-2"><a href="{{ path('app_logout') }}" class="nav-link p-0 footer-link">Déconnexion</a></li>
+                        {% endif %}
+                    </ul>
+                </div>
+                <div class="col-6 col-md-2 mb-3"><h5>Domaines</h5>
+                    <ul class="nav flex-column">
+                        <li class="nav-item mb-2"><span class="nav-link p-0 text-body-secondary">Programmation</span></li>
+                        <li class="nav-item mb-2"><span class="nav-link p-0 text-body-secondary">Analyse financiere</span></li>
+                        <li class="nav-item mb-2"><span class="nav-link p-0 text-body-secondary">Photographie numerique</span></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    {{ render(controller('App\\Controller\\SubscribeController::showForm')) }}
+                </div>
+            </div>
+            <div class="d-flex flex-column flex-sm-row justify-content-between py-4 my-4 border-top">
+                <p>© 2026 EHEI Digital Learning. Tous droits reserves.</p>
+                <ul class="list-unstyled d-flex">
+                    <li class="ms-3">
+                        <a class="link-body-emphasis" href="#" aria-label="Instagram">
+                            <svg class="bi" width="24" height="24">
+                                <use xlink:href="#instagram"></use>
+                            </svg>
+                        </a>
+                    </li>
+                    <li class="ms-3">
+                        <a class="link-body-emphasis" href="#" aria-label="Facebook">
+                            <svg class="bi" width="24" height="24" aria-hidden="true">
+                                <use xlink:href="#facebook"></use>
+                            </svg>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </footer>
+    </div>
+{% endblock body %}
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('css/bootstrap.min.css') }}"/>
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}"/>
+{% endblock stylesheets %}
+{% block javascripts %}
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.8/js/bootstrap.bundle.min.js"
+       integrity="sha512-HvOjJrdwNpDbkGJIG2ZNqDlVqMo77qbs4Me4cah0HoDrfhrbA+8SBlZn1KrvAQw7cILLPFJvdwIgphzQmMm+Pw=="
+       crossorigin="anonymous"
+       referrerpolicy="no-referrer"></script>
+{% endblock javascripts %}

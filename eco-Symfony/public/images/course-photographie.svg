@@ -1,0 +1,13 @@
+<svg width="800" height="520" viewBox="0 0 800 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="800" height="520" rx="32" fill="#091A2D"/>
+<circle cx="148" cy="120" r="74" fill="#11325D"/>
+<circle cx="650" cy="388" r="96" fill="#0E2748"/>
+<rect x="128" y="174" width="548" height="206" rx="32" fill="#EAF2FF"/>
+<rect x="180" y="146" width="122" height="48" rx="20" fill="#8FB4FF"/>
+<rect x="176" y="208" width="452" height="136" rx="26" fill="#0F2747"/>
+<circle cx="402" cy="276" r="64" fill="#D8E6FF"/>
+<circle cx="402" cy="276" r="34" fill="#5DD6FF"/>
+<circle cx="576" cy="230" r="14" fill="#8FB4FF"/>
+<path d="M168 392C242 350 314 332 384 338C472 346 538 392 640 382" stroke="#5DD6FF" stroke-width="12" stroke-linecap="round"/>
+<text x="112" y="462" fill="#EAF2FF" font-family="Arial, Helvetica, sans-serif" font-size="42" font-weight="700">Photographie numerique</text>
+</svg>

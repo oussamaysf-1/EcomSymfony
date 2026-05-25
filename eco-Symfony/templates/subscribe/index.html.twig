@@ -1,0 +1,12 @@
+<div class="newsletter-panel">
+    {{ form_start(form, { action: url('app_subscribe') }) }}
+    <h5>Recevoir les nouveautes</h5>
+    <p class="text-body-secondary">Un resume mensuel des nouveaux cours et des mises a jour de la plateforme.</p>
+    <div class="d-flex flex-column flex-sm-row w-100 gap-2">
+        {{ form_label(form.email, 'Adresse email', {label_attr: {class: 'visually-hidden'}}) }}
+        {{ form_widget(form.email, {attr: {class: 'form-control', placeholder: 'Adresse email'}}) }}
+        <button class="btn btn-primary" type="submit">S'inscrire</button>
+        {{ form_errors(form) }}
+    </div>
+    {{ form_end(form) }}
+</div>

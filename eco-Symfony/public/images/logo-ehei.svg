@@ -1,0 +1,10 @@
+<svg width="240" height="72" viewBox="0 0 240 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="4" y="4" width="64" height="64" rx="20" fill="#0F2747"/>
+<path d="M22 45L34 28L43 38L51 26L58 45" stroke="#8FB4FF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="26" cy="22" r="4" fill="#5DD6FF"/>
+<path d="M88 24H111.5C119.508 24 126 30.492 126 38.5V47H88V24Z" fill="#0F2747"/>
+<path d="M134 24H145V47H134V24Z" fill="#0F2747"/>
+<path d="M154 24H178V32H164V33.5H176V40.5H164V47H178V55H154V24Z" fill="#0F2747"/>
+<path d="M188 24H199V47H188V24Z" fill="#0F2747"/>
+<text x="88" y="60" fill="#64748B" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700">Digital Learning</text>
+</svg>

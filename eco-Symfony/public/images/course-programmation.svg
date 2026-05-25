@@ -1,0 +1,15 @@
+<svg width="800" height="520" viewBox="0 0 800 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="800" height="520" rx="32" fill="#07182E"/>
+<circle cx="132" cy="108" r="72" fill="#11325D"/>
+<circle cx="678" cy="406" r="96" fill="#0D2543"/>
+<rect x="146" y="102" width="508" height="300" rx="24" fill="#EAF2FF"/>
+<rect x="174" y="132" width="452" height="218" rx="18" fill="#0F2747"/>
+<circle cx="198" cy="157" r="8" fill="#FF7A7A"/>
+<circle cx="224" cy="157" r="8" fill="#FFD36A"/>
+<circle cx="250" cy="157" r="8" fill="#59D8A1"/>
+<path d="M256 218L220 252L256 286" stroke="#8FB4FF" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M362 208L394 208L348 308L316 308L362 208Z" fill="#5DD6FF"/>
+<path d="M446 218L482 252L446 286" stroke="#8FB4FF" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="280" y="380" width="240" height="18" rx="9" fill="#BBD0FF"/>
+<text x="86" y="462" fill="#EAF2FF" font-family="Arial, Helvetica, sans-serif" font-size="42" font-weight="700">Programmation</text>
+</svg>
